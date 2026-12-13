@@ -273,8 +273,8 @@ function renderLevels() {
     const tile = button('', () => openLesson(level), 'level'+(passed?' passed':''));
     tile.disabled = !access;
     const copy = element('span');
-    const teacher = lessonTeacher(level);
-    copy.append(element('strong','',label),element('small','',`${LEVELS[level][1]} · ${MEMBERS[teacher][0]} · ${passed?'已通关':access?'开始学习':'待解锁'}`));
+    const displayName = {7:'NEW',8:'KEVIN',9:'ERIC'}[lessonNumber(level)] ?? MEMBERS[lessonTeacher(level)][0];
+    copy.append(element('strong','',label),element('small','',`${LEVELS[level][1]} · ${displayName} · ${passed?'已通关':access?'开始学习':'待解锁'}`));
     tile.append(element('span','node',passed?'✓':String(lessonNumber(level))),copy);
     map.append(tile);
   }

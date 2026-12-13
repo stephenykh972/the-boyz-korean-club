@@ -1,8 +1,12 @@
-<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE BOYZ 私人韩语会所 3.0.6</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="club.css"><script src="content.js" defer></script><script src="course-data.js" defer></script><script src="script.js" defer></script><script src="club.js" defer></script><script src="surprise.js" defer></script><link rel="stylesheet" href="concert.css"><script src="concert-data.js" defer></script><script src="concert-audio.js" defer></script><script src="concert.js" defer></script></head><body data-screen="entrance">
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE BOYZ 私人韩语会所 3.0.6</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cover-responsive.css"><link rel="stylesheet" href="club.css"><script src="content.js" defer></script><script src="course-data.js" defer></script><script src="script.js" defer></script><script src="club.js" defer></script><script src="surprise.js" defer></script><link rel="stylesheet" href="concert.css"><script src="concert-data.js" defer></script><script src="concert-audio.js" defer></script><script src="concert.js" defer></script></head><body data-screen="entrance">
 <header class="topbar"><a class="brand" href="#entrance">THE BOYZ</a><nav id="nav"><a href="#members">THE MEMBERS</a><a href="#path">THE PATH</a><a href="#story">SECRET STORIES</a></nav><button id="menu" class="menu" aria-label="打开菜单" aria-expanded="false">☰</button></header>
 <section id="entrance" aria-label="THE BOYZ Private Language Club">
   <div class="cover-art">
-    <img src="assets/club-cover.png" alt="" width="1672" height="941">
+    <picture>
+      <source media="(max-aspect-ratio: 2/3), (max-width: 600px) and (orientation: portrait)" srcset="assets/club-cover-phone.png" width="941" height="1672">
+      <source media="(orientation: portrait)" srcset="assets/club-cover-tablet.png" width="1086" height="1448">
+      <img src="assets/club-cover.png" alt="" width="1672" height="941">
+    </picture>
     <button type="button" id="enterClub" aria-label="Enter the club"></button>
   </div>
 </section>

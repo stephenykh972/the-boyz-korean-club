@@ -1,0 +1,18 @@
+/* Keep the button aligned to the lettering of the selected artwork. */
+#entrance .cover-art picture { display: block; }
+@media (orientation: portrait) {
+  #entrance .cover-art {
+    width: min(100%, calc(100svh * 1086 / 1448));
+  }
+  #entrance #enterClub {
+    left: 32.5%; top: 54%; width: 35%; height: 4.7%;
+  }
+}
+@media (max-aspect-ratio: 2/3), (max-width: 600px) and (orientation: portrait) {
+  #entrance .cover-art {
+    width: min(100%, calc(100svh * 941 / 1672));
+  }
+  #entrance #enterClub {
+    left: 27.6%; top: 51%; width: 45%; height: 4.5%;
+  }
+}
