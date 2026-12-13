@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE BOYZ 私人韩语会所 3.0.6</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="club.css"><script src="content.js" defer></script><script src="course-data.js" defer></script><script src="script.js" defer></script><script src="club.js" defer></script><script src="surprise.js" defer></script><link rel="stylesheet" href="concert.css"><script src="concert-data.js" defer></script><script src="concert-audio.js" defer></script><script src="concert.js" defer></script></head><body data-screen="entrance">
+<header class="topbar"><a class="brand" href="#entrance">THE BOYZ</a><nav id="nav"><a href="#members">THE MEMBERS</a><a href="#path">THE PATH</a><a href="#story">SECRET STORIES</a></nav><button id="menu" class="menu" aria-label="打开菜单" aria-expanded="false">☰</button></header>
+<section id="entrance" aria-label="THE BOYZ Private Language Club">
+  <div class="cover-art">
+    <img src="assets/club-cover.png" alt="" width="1672" height="941">
+    <button type="button" id="enterClub" aria-label="Enter the club"></button>
+  </div>
+</section>
+<div id="clubFade" aria-hidden="true"></div>
+<main id="clubInterior"><section id="members" class="section"><div class="section-head"><div><div class="eyebrow">I · THE MEMBERS</div><h2>Choose your <em>companion.</em></h2></div><p>Nine members. Nine voices.<br><span class="micro-zh">九位成员，九种声音。</span><br>Choose your private companion.<br><span class="micro-zh">选择你的专属陪伴成员。</span></p></div><div id="memberGrid" class="member-grid"></div><div class="selected-note" id="selectedNote" aria-live="polite"></div><button id="memberNext" class="btn" type="button" disabled>NEXT →</button></section>
+<section id="path" class="section path-section"><div class="section-head"><div><div class="eyebrow">II · THE LEARNING PATH</div><h2>Earn your <em>next chapter.</em></h2></div><p>45 关 · 3 场综合 TEST<br>原有 15 关与韩语 1A 全册课程</p></div><div class="dashboard"><div><span class="eyebrow">YOUR COMPANION · 专属成员</span><strong id="dashMember">JUYEON</strong></div><div><span class="eyebrow">COMPLETED LEVELS · 已通关</span><strong id="dashLevels">0 / 45</strong></div><div><span class="eyebrow">CURRENT STREAK · 连续学习</span><strong id="dashStreak">0 DAYS</strong></div></div><div class="path-layout"><div id="levelMap" class="level-map"></div><aside class="ritual"><div class="eyebrow">THE FIVE-DAY PROMISE · 五日约定</div><h3>Consistency is <em>everything.</em></h3><p>每天完成一关，每连续学习五天，解锁所选成员的新篇章。</p><div id="dayMarks" class="day-marks"></div><p id="streakDetail" class="muted"></p><a class="btn ghost" href="#story">VIEW SECRET STORY ↗</a></aside></div></section>
+<section id="story" class="section story-section"><div class="section-head"><div><div class="eyebrow">IV · MEMBERSHIP PRIVILEGES</div><h2>The secret <em>chapter.</em></h2></div><p>YOUR COMPANION · EXCLUSIVE STORIES<br><span class="micro-zh">专属陪伴剧情 · 每连续学习五天解锁新篇，永久收藏</span></p></div><div class="story-shell"><div class="story-art" id="storyArt"><div class="eyebrow">PRIVATE LOUNGE · 11:45 PM</div><div class="story-monogram" id="storyMonogram">J</div><span id="storyMemberName">JUYEON · 주연</span></div><div class="story-dialogue" id="storyDialogue" title="点击空白区域继续故事"><div id="storyEpisodePicker" class="episode-picker"></div><button class="btn ghost" id="previewExit" type="button" hidden>← 返回预览工作台</button><div class="eyebrow" id="storyBadge">LOCKED · 0 / 5 DAYS</div><h3 id="storyKorean">A story worth earning.</h3><p id="storyChinese">连续五天完成学习任务后，这里会开启所选成员的韩语互动剧情。</p><div id="storyChoices" class="story-choices"></div><button type="button" id="storyPlayAudio" class="btn ghost" hidden>♫ 重听台词</button><button id="storyNext" class="btn solid" type="button" disabled>CONTINUE →</button></div></div></section>
+<section id="christmas-concert" aria-labelledby="xmas-title">
+  <div class="xmas-cover">
+    <p class="xmas-edition">SEOUL SOCIETY · SPECIAL EDITION</p>
+    <h2 id="xmas-title">SEOUL SURVIVAL</h2>
+    <p class="xmas-subtitle">Christmas Concert · 서울 여행 한국어</p>
+    <p class="xmas-date">2026.12.24 — 12.27</p>
+    <img class="xmas-hero" src="concert-seoul.webp" alt="挂满圣诞灯饰的首尔冬夜街景" width="1404" height="520">
+    <div class="xmas-categories" id="xmas-categories"></div>
+    <p class="xmas-summary">9 MEMBERS · 18 SCENARIOS</p>
+  </div>
+  <div id="xmas-scenarios" class="xmas-scenarios" hidden></div>
+  <details class="xmas-quick">
+    <summary>旅行速查 · 바로 쓰는 한국어</summary>
+    <div id="xmas-quick-list"></div>
+    <p>演唱会取票、证件核验、限购和入场安排以主办方公告为准。</p>
+  </details>
+  <details class="xmas-quick">
+    <summary>课程参考</summary>
+    <ul>
+      <li>《世宗学堂·旅游韩语》</li>
+      <li>《旅游韩语》上海交通大学出版社</li>
+      <li>《搞定韩语旅行会话就靠这一本》</li>
+      <li><a href="https://seemile.com/korean/zh/travel-korean" target="_blank" rel="noopener noreferrer">Seemile · Travel Korean</a></li>
+    </ul>
+  </details>
+  <dialog id="xmas-dialog" aria-labelledby="xmas-scene-title">
+    <header class="xmas-dialog-head">
+      <div><p id="xmas-role"></p><h3 id="xmas-scene-title"></h3><p id="xmas-scene-ko" lang="ko"></p></div>
+      <button type="button" id="xmas-close" aria-label="关闭场景">×</button>
+    </header>
+    <div class="xmas-controls">
+      <button type="button" id="xmas-translation" aria-pressed="true">中文翻译</button>
+      <button type="button" id="xmas-practice" aria-pressed="false">跟读模式</button>
+      <button type="button" id="xmas-restart">从头开始</button>
+    </div>
+    <div id="xmas-stage" class="xmas-stage" aria-label="对话屏幕">
+      <div id="xmas-bubbles" role="log" aria-live="polite"></div>
+      <button type="button" id="xmas-advance" class="xmas-next">轻点开始 ↓</button>
+    </div>
+    <p id="xmas-audio-status" role="status" hidden></p>
+    <details id="xmas-keyphrases" class="xmas-quick"><summary>必记句型</summary><div id="xmas-phrases"></div></details>
+  </dialog>
+</section>
+</main>
+<footer><span>THE BOYZ · A PRIVATE LANGUAGE CLUB</span><span class="creator-credit">Made by @stephen_ykh_972</span><span>PERSONAL FAN-MADE LEARNING PROJECT · NOT OFFICIAL</span></footer>
+<div class="modal hidden" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="quiz-box"><div class="quiz-top"><span class="eyebrow" id="quizTitle">THE LANGUAGE TRIAL</span><button class="close" id="closeQuiz" aria-label="Close quiz">✕</button></div><div class="quiz-progress"><div id="quizBar"></div></div><div id="quizBody"></div><p class="muted" id="quizFeedback" aria-live="polite"></p><button id="quizNext" class="btn solid" type="button" disabled>CONTINUE →</button></div></div>
+<div id="voiceCaption" class="voice-caption hidden" role="status" aria-live="polite"><div class="voice-caption-handle"></div><div class="voice-caption-head"><div class="voice-avatar" id="voiceAvatar"></div><strong id="voiceName"></strong><button type="button" id="voiceCaptionClose" aria-label="收起字幕">×</button></div><div class="voice-caption-ko" id="voiceCaptionKo" lang="ko"></div><div class="voice-caption-zh" id="voiceCaptionZh"></div><div class="voice-caption-hint">↑ 向上滑动收起</div></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="stories-v10.js"></script><script src="entrance.js"></script></body></html>
