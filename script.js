@@ -172,14 +172,18 @@ function storyLines(name,ep){
  // Only append after existing recorded lines: their indices and audio keys never change.
  return lines.some(l=>l.type==='narration'&&l.autoProse) ? lines : [...lines,...prose.map(l=>({...l,autoProse:true}))];
 }
-function storyAudioKey(name,ep,index){return `story-audio:${name}:${ep}:${index}`;}
+function storyAudioKey(name, ep, index, choiceIndex) {
+ const key = `story-audio:${name}:${ep}:${index}`;
+ return choiceIndex === undefined ? key : `${key}:${choiceIndex}`;
+}
 function currentStoryInfo(){return {name:activeStoryMember(),ep:episode,index:scene};}
 function playStoryScene(){
  stopAudio();
  if(!storyStarted)return;
- const name=activeStoryMember(),line=storyLines(name,episode)[scene];
- if(!line||line.type==='narration'||(!line.ko&&line.note))return;
- const clip=asset(storyAudioKey(name,episode,scene));
+ const name = activeStoryMember();
+ const line = pendingStoryResponse || storyLines(name, episode)[scene];
+ if (!line || line.type === 'narration' || (!line.ko && line.note)) return;
+ const clip = asset(storyAudioKey(name, episode, scene, pendingStoryResponse?.choiceIndex));
  if(clip)play(clip);
 }
 function nextStoryScene(){
@@ -211,7 +215,7 @@ function renderStory(){
  episode=Math.min(episode,count-1);
  if(!storyStarted){$('storyKorean').hidden=false;$('storyChinese').classList.remove('story-prose');$('storyKorean').textContent='Your private chapter awaits.';$('storyChinese').textContent='点击 ENTER STORY 开始。每次点击屏幕，故事推进一句；有配音的台词会自动播放。';$('storyNext').disabled=false;$('storyNext').textContent='ENTER STORY →';return;}
  const lines=storyLines(name,episode);scene=Math.min(scene,lines.length-1);const step=pendingStoryResponse||lines[scene];
- if (voice) voice.hidden = !!pendingStoryResponse || !asset(storyAudioKey(name,episode,scene));
+ if (voice) voice.hidden = !asset(storyAudioKey(name, episode, scene, pendingStoryResponse?.choiceIndex));
  const narration=step.type==='narration'||(!step.ko&&step.note);
  $('storyKorean').textContent=narration?'':step.ko;
  $('storyKorean').hidden=narration;
@@ -219,7 +223,20 @@ function renderStory(){
  $('storyChinese').classList.toggle('story-prose',narration);
  if(step.choices?.length&&!pendingStoryResponse){step.choices.forEach((choice,i)=>{
   const b=document.createElement('button');b.type='button';b.textContent=choice;
-  b.onclick=()=>{if(step.responses?.length){stopAudio();pendingStoryResponse=step.responses[Math.min(i,step.responses.length-1)];renderStory();}else{if(scene>=lines.length-1){storyStarted=false;scene=0;stopAudio();}else scene++;renderStory();playStoryScene();}};choices.append(b);
+  b.onclick = () => {
+   const response = step.responses?.[i];
+   if (response?.ko || response?.zh) {
+    pendingStoryResponse = {...response, choiceIndex: i};
+   } else if (scene >= lines.length - 1) {
+    storyStarted = false;
+    scene = 0;
+   } else {
+    scene++;
+   }
+   renderStory();
+   playStoryScene();
+  };
+  choices.append(b);
  });$('storyNext').disabled=true;
  }else $('storyNext').disabled=false;
  $('storyNext').textContent=scene===lines.length-1?'FINISH EPISODE →':'CONTINUE →';
